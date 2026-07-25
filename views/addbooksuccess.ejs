@@ -1,0 +1,47 @@
+<%- include('./base/header.ejs') %>
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white text-center">
+                    <h2>✅ Book Added Successfully</h2>
+                </div>
+
+                <div class="card-body text-center">
+
+                    <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png"
+                         width="120"
+                         class="mb-3">
+
+                    <h4 class="text-success">
+                        Your Book has been saved successfully.
+                    </h4>
+
+                    <p class="text-muted">
+                        You can now add another book or view all books.
+                    </p>
+
+                    <a href="/" class="btn btn-primary me-2">
+                        ➕ Add New Book
+                    </a>
+
+                    <a href="/books" class="btn btn-success">
+                        📚 View Book List
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('./base/footer.ejs') %>

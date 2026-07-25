@@ -1,0 +1,114 @@
+<%- include('./base/header.ejs') %>
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning text-dark">
+            <h3 class="text-center">✏️ Edit Book</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form action="/edit/book/<%= book.bookId %>?_method=PUT" method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">Book ID</label>
+                    <input type="number"
+                           class="form-control"
+                           name="bookId"
+                           value="<%= book.bookId %>"
+                           readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Book Name</label>
+                    <input type="text"
+                           class="form-control"
+                           name="bookName"
+                           value="<%= book.bookName %>">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Author</label>
+                    <input type="text"
+                           class="form-control"
+                           name="author"
+                           value="<%= book.author %>">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+
+                    <select class="form-control" name="category">
+
+                        <option value="Programming"
+                        <%= book.category=="Programming" ? "selected" : "" %>>
+                            Programming
+                        </option>
+
+                        <option value="Java"
+                        <%= book.category=="Java" ? "selected" : "" %>>
+                            Java
+                        </option>
+
+                        <option value="Python"
+                        <%= book.category=="Python" ? "selected" : "" %>>
+                            Python
+                        </option>
+
+                        <option value="Node.js"
+                        <%= book.category=="Node.js" ? "selected" : "" %>>
+                            Node.js
+                        </option>
+
+                        <option value="MongoDB"
+                        <%= book.category=="MongoDB" ? "selected" : "" %>>
+                            MongoDB
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Price</label>
+                    <input type="number"
+                           class="form-control"
+                           name="price"
+                           value="<%= book.price %>">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Publisher</label>
+                    <input type="text"
+                           class="form-control"
+                           name="publisher"
+                           value="<%= book.publisher %>">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Quantity</label>
+                    <input type="number"
+                           class="form-control"
+                           name="quantity"
+                           value="<%= book.quantity %>">
+                </div>
+
+                <button type="submit" class="btn btn-warning">
+                    Update Book
+                </button>
+
+                <a href="/books" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('./base/footer.ejs') %>

@@ -1,0 +1,104 @@
+<%- include('./base/header.ejs') %>
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3 class="text-center">
+                Add New Book
+            </h3>
+        </div>
+
+        <div class="card-body">
+
+            <form action="/add/book" method="post">
+
+                <div class="mb-3">
+                    <label>Book ID</label>
+                    <input
+                        type="number"
+                        name="bookId"
+                        class="form-control"
+                        placeholder="Enter Book ID"
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label>Book Name</label>
+                    <input
+                        type="text"
+                        name="bookName"
+                        class="form-control"
+                        placeholder="Enter Book Name"
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label>Author</label>
+                    <input
+                        type="text"
+                        name="author"
+                        class="form-control"
+                        placeholder="Enter Author Name"
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label>Category</label>
+
+                    <select
+                        name="category"
+                        class="form-control">
+
+                        <option>Programming</option>
+                        <option>Database</option>
+                        <option>Networking</option>
+                        <option>Java</option>
+                        <option>Python</option>
+                        <option>Node.js</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+                    <label>Price</label>
+                    <input
+                        type="number"
+                        name="price"
+                        class="form-control"
+                        placeholder="Enter Price">
+                </div>
+
+                <div class="mb-3">
+                    <label>Publisher</label>
+                    <input
+                        type="text"
+                        name="publisher"
+                        class="form-control"
+                        placeholder="Enter Publisher">
+                </div>
+
+                <div class="mb-3">
+                    <label>Quantity</label>
+                    <input
+                        type="number"
+                        name="quantity"
+                        class="form-control"
+                        placeholder="Enter Quantity">
+                </div>
+
+                <button class="btn btn-primary w-100">
+                    Add Book
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('./base/footer.ejs') %>

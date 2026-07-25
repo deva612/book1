@@ -1,0 +1,87 @@
+<%- include('./base/header.ejs') %>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2 class="text-primary">📚 Book List</h2>
+
+        <a href="/" class="btn btn-success">
+            + Add New Book
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover table-striped shadow">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>Book ID</th>
+                <th>Book Name</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Publisher</th>
+                <th>Quantity</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        <% if(books.length > 0){ %>
+
+            <% books.forEach(function(book){ %>
+
+                <tr>
+
+                    <td><%= book.bookId %></td>
+
+                    <td><%= book.bookName %></td>
+
+                    <td><%= book.author %></td>
+
+                    <td><%= book.category %></td>
+
+                    <td>₹<%= book.price %></td>
+
+                    <td><%= book.publisher %></td>
+
+                    <td><%= book.quantity %></td>
+
+                    <td>
+
+                        <a href="/edit/book/<%= book.bookId %>"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a href="/delete/book/<%= book.bookId %>"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to delete this book?')">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <tr>
+                <td colspan="8" class="text-center text-danger">
+                    No Books Available
+                </td>
+            </tr>
+
+        <% } %>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<%- include('./base/footer.ejs') %>
